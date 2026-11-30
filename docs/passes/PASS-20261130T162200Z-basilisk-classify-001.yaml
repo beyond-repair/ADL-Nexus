@@ -1,0 +1,92 @@
+PASS:
+  id: PASS-20261130T162200Z-basilisk-classify-001
+  parent_pass: PASS-20261129T221000Z-basilisk-recon-007
+
+STATE:
+  global_status: RECONSTRUCTED
+  repositories_scanned: 94 (live gh repo list)
+  repositories_changed: 2 (CFT-v3.1: CLAIM_STATUS.md added; ADL-Nexus: this pass record)
+  capabilities_known: prior + residual classification advanced (CLAIM_STATUS search lag, but commit confirmed)
+  capabilities_verified: prior (docs-only)
+  gaps_remaining: residual CLAIM_STATUS coverage (~17/94), catalog expansion (operator), deeper verification, operator-gated tags/releases/PRs/archives, full graphs
+
+OBJECTIVE:
+  id: GAP-CLASSIFY-NEXT-001
+  description: Identify one residual RESEARCH repo without CLAIM_STATUS.md via search; perform bounded classification (inspect tree/README, add CLAIM_STATUS.md if justified under GAP-CLASSIFY-001) or confirm already covered; persist observation.
+  reason_selected: Direct continuation of parent NEXT objective; highest-value incremental residual work aligning with Governance residual classification.
+
+DISCOVERY:
+  findings:
+    - Authenticated user: beyond-repair. Live repo list total=94.
+    - Search for filename:CLAIM_STATUS.md user:beyond-repair returned total_count=76 (index may lag).
+    - Residual without CLAIM_STATUS.md include: ADL-Governance, AEGIS-Project-Nehemiah-, BlockSwarm, CFT-v3.0 (archived), CFT-v3.1, CFTv3.3-IQG-Unified-Framework, Digital_Double_virtual_workforce, MyCore, Sovereign-OS, SuperAGI, VigilE.S.A.-Enhanced-Security, adl-function-census, bolt.new, btc-trading, docs, fantom_trading_bot_2, os-family-constitution-map, sovereign-clean-room.
+    - Many residuals already classified via README lifecycle badges (e.g., RESEARCH Claim ≤1, SUPERSEDED Claim 0).
+    - CFT-v3.0 is archived (read-only, push 403).
+    - CFT-v3.1 is not archived; README marks SUPERSEDED Claim 0 with successor CFTv3.3-IQG-Unified-Framework.
+
+CHANGES:
+  repositories:
+    - beyond-repair/CFT-v3.1
+    - beyond-repair/ADL-Nexus
+  files:
+    - CFT-v3.1: CLAIM_STATUS.md (new)
+    - ADL-Nexus: docs/passes/PASS-20261130T162200Z-basilisk-classify-001.yaml (new)
+  commits:
+    - CFT-v3.1: f6ed213 Add CLAIM_STATUS.md for residual classification (SUPERSEDED, Claim 0)
+    - ADL-Nexus: this commit
+  capabilities_added_or_changed:
+    - Residual classification registered for CFT-v3.1 via CLAIM_STATUS.md. No claim elevation. SUPERSEDED status preserved.
+
+VERIFICATION:
+  tests_run:
+    - none (docs addition only; no code execution)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, RESEARCH/SUPERSEDED classifications preserved, history preserved, no claim elevation, no destructive change, archived repo not mutated)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - Live portfolio at 94 repositories.
+    - Residual classification continues via CLAIM_STATUS.md additions where push permitted.
+    - Archived repos (e.g., CFT-v3.0) are read-only blockers for mutation.
+    - README badges already convey lifecycle/claim for many residuals.
+    - Persistent memory via pass records enables fresh-agent continuity.
+  failures:
+    - Push to archived CFT-v3.0 failed with 403 (expected; read-only).
+  decisions:
+    - Selected non-archived CFT-v3.1 for CLAIM_STATUS.md addition based on existing README SUPERSEDED Claim 0 status.
+    - Do not expand locked catalog (operator boundary).
+    - Classify this as bounded classification pass advancing residual coverage.
+
+REMAINING:
+  incomplete:
+    - Residual CLAIM_STATUS for remaining ~17 repos
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Creation of residual tags/releases (operator)
+    - Merge of residual PRs (operator)
+    - Deeper verification/execution of tests across residuals
+    - Integration interfaces (kernel, graphs, Command Center)
+  blockers:
+    - Catalog lock (operator boundary)
+    - Archived repos read-only
+    - Tag/release creation, PR merges, archive flags operator-gated
+  new_gaps:
+    - GAP-CLASSIFY-NEXT-002: Select next residual non-archived RESEARCH repo without CLAIM_STATUS.md for classification
+
+NEXT:
+  objective_id: GAP-CLASSIFY-NEXT-002
+  action: Identify next residual non-archived repo without CLAIM_STATUS.md (prefer RESEARCH with README classification); add CLAIM_STATUS.md if justified or confirm covered; persist observation.
+  reason: Continues highest-value incremental residual classification without operator gates or claim elevation.
+  prerequisites:
+    - This pass record committed
+    - GitHub access to public repos
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub gh repo list (total 94), search/code (CLAIM_STATUS.md total=76), repo view/contents for residuals, successful push to CFT-v3.1 (commit f6ed213)
+    - Parent PASS-20261129T221000Z-basilisk-recon-007
+    - This file
