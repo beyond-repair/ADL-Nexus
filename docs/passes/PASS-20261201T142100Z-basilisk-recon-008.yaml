@@ -1,0 +1,90 @@
+PASS:
+  id: PASS-20261201T142100Z-basilisk-recon-008
+  parent_pass: PASS-20261129T221000Z-basilisk-recon-007
+
+STATE:
+  global_status: RECONSTRUCTED
+  repositories_scanned: 90 (live search total_count=90)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + residual classification advanced to ~77/90
+  capabilities_verified: prior (docs-only)
+  gaps_remaining: residual CLAIM_STATUS coverage (~13/90), catalog expansion (operator), deeper verification, operator-gated tags/releases/PRs/archives, full graphs
+
+OBJECTIVE:
+  id: GAP-ECOSYSTEM-RECON-008
+  description: Reconstruct current GitHub ecosystem from live search and latest Governance/Nexus state; confirm residual classification progress; select next bounded slice.
+  reason_selected: Directive requires reconstruct before change; highest-value first slice for fresh agent continuity after recent residual classifications (e.g. ADL-Mathematical-Proofs, nexuscommand2).
+
+DISCOVERY:
+  findings:
+    - Authenticated user: beyond-repair (live search total_count=90).
+    - Latest prior Nexus pass: PASS-20261129T221000Z-basilisk-recon-007 confirmed 90 repos, ~75/90 CLAIM_STATUS.
+    - Search for filename:CLAIM_STATUS.md user:beyond-repair returned total_count=77.
+    - Recent repos checked (ADL-Mathematical-Proofs created 2026-11-28, nexuscommand2 2026-11-19) already have CLAIM_STATUS.md classifying as RESEARCH ≤1.
+    - Locked catalog in aegis-repo-graph remains 2026-09-04 snapshot (~72); expansion operator-gated.
+    - Pass records in docs/passes/ of ADL-Nexus constitute persistent memory. No critical security escalations. Archive flags operator-only.
+    - Pillars remain: forge-aegis ACTIVE, sovereign-clean-room ACTIVE, BlockSwarm ACTIVE, Digital_Double_virtual_workforce ACTIVE.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261201T142100Z-basilisk-recon-008.yaml (new)
+  commits:
+    - ADL-Nexus: this commit
+  capabilities_added_or_changed:
+    - Persisted reconstruction of live vs prior residual state for continuity. No claim elevation.
+
+VERIFICATION:
+  tests_run:
+    - none (remote inspection + file create only)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, RESEARCH/ACTIVE classifications preserved, history preserved, no claim elevation, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - Live portfolio at 90 repositories.
+    - Residual CLAIM_STATUS coverage advanced to ~77/90.
+    - Recent residuals already classified under GAP-CLASSIFY-001.
+    - Persistent memory via pass records enables fresh-agent continuity.
+    - Catalog remains locked; operator boundary respected.
+  failures:
+    - none
+  decisions:
+    - Do not expand locked catalog (operator boundary).
+    - Next bounded non-mutating or small slice is residual classification of one repo without CLAIM_STATUS.md or deeper audit of a high-activity RESEARCH repo.
+    - Classify this as RECONSTRUCT pass.
+
+REMAINING:
+  incomplete:
+    - Residual CLAIM_STATUS for ~13 repos
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Creation of residual tags/releases (operator)
+    - Merge of residual PRs (operator)
+    - Deeper verification/execution of tests across residuals
+    - Integration interfaces (kernel, graphs, Command Center)
+  blockers:
+    - Catalog lock (operator boundary)
+    - Remote-only inspection; no local execution of tests in this agent
+    - Tag/release creation, PR merges, archive flags operator-gated
+  new_gaps:
+    - GAP-CLASSIFY-NEXT-001: Select and classify one residual RESEARCH repo without CLAIM_STATUS.md
+
+NEXT:
+  objective_id: GAP-CLASSIFY-NEXT-001
+  action: Identify one residual RESEARCH repo without CLAIM_STATUS.md via search; perform bounded classification (inspect tree/README, add CLAIM_STATUS.md if justified under GAP-CLASSIFY-001) or confirm already covered; persist observation.
+  reason: Continues highest-value incremental residual work aligning with Governance OPERATOR_QUEUE and parent next action; advances capability graph without mutation or operator gate.
+  prerequisites:
+    - This pass record committed
+    - GitHub access to public repos
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub get_me, search_repositories (total_count=90), search_code (CLAIM_STATUS.md total=77), get_file_contents (latest Nexus pass, recent repo CLAIM_STATUS.md)
+    - Parent PASS-20261129T221000Z-basilisk-recon-007
+    - This file
