@@ -1,0 +1,92 @@
+PASS:
+  id: PASS-20261203T001232Z-nexuscommand2-ci-residual-001
+  parent_pass: PASS-20261110T180830Z-momentum-closure-residual-001
+
+STATE:
+  global_status: RECONSTRUCTED
+  repositories_scanned: 90 (live search total_count)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + nexuscommand2 CI surface confirmed
+  capabilities_verified: prior (docs-only)
+  gaps_remaining: many (catalog expansion operator-blocked, deeper verification, residual tags/releases, PR merges, CI green on nexuscommand2)
+
+OBJECTIVE:
+  id: GAP-CI-003
+  description: Bounded non-mutating confirmation of nexuscommand2 CI workflow presence, test scripts, and residual status against OPERATOR_QUEUE GAP-CI-003.
+  reason_selected: Highest-value next residual slice from parent momentum-closure residual and current OPERATOR_QUEUE; non-mutating discovery advances global model without claim elevation.
+
+DISCOVERY:
+  findings:
+    - nexuscommand2: RESEARCH classification, Claim ≤1. Experimental TanStack Start + Vite + React 19 App Builder Workspace sandbox. Local PGlite persistence.
+    - CI workflow present: .github/workflows/ci.yml (SHA 1bf6f978) runs on push/PR to main: checkout, setup-node 22, npm ci, npm run typecheck, npm test.
+    - npm test script: node scripts/run-all-tests.mjs (includes test:nexus, test:app, test:scripts).
+    - test:nexus: node --experimental-strip-types --test src/lib/nexus/*.test.ts
+    - README claims "No CI workflows currently configured" — stale relative to tree; residual docs drift.
+    - Open PRs: #11 (procedure-lock, user, open), #9 (Dependabot better-auth group to 1.7.7, open). Main head ff1f941.
+    - Branches include main, procedure-lock, dependabot, others. No observed live CI status in this remote inspection.
+    - Large .data/nexus-pglite committed (historical). Dependabot medium/low residuals noted.
+    - No catalog mutation; operator boundary respected. Portfolio total ~90. Claims not elevated. GAP-CI-003 remains open pending local/CI execution of tests to confirm green.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261203T001232Z-nexuscommand2-ci-residual-001.yaml (new)
+  commits:
+    - ADL-Nexus: this commit
+  capabilities_added_or_changed:
+    - Confirmed residual CI surface for nexuscommand2: workflow present, tests defined, green status UNVERIFIED. No elevation.
+
+VERIFICATION:
+  tests_run:
+    - none (remote inspection + file create only; tests exist but not executed here)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, RESEARCH classifications preserved, history preserved, no claim elevation, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - nexuscommand2 has CI workflow executing typecheck + full test suite including test:nexus; README CI claim is stale.
+    - GAP-CI-003 residual persists until tests are observed green on main.
+    - Governance OPERATOR_QUEUE current as of 2026-12-02; residual classification continues.
+    - Persistent memory via pass records in docs/passes/ enables fresh-agent continuity.
+  failures:
+    - none
+  decisions:
+    - Persist this confirmation in Nexus for continuity.
+    - Do not expand locked catalog or elevate claims. Test execution and CI green remain operator or subsequent local pass.
+    - Next bounded slice: another residual from OPERATOR_QUEUE (e.g. sovereign-clean-room PR residual or CLAIM_STATUS consistency).
+
+REMAINING:
+  incomplete:
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Execution of existing tests across residuals to confirm CI green
+    - Merge of residual PRs (operator)
+    - README update for CI presence (operator)
+    - Integration interfaces (kernel, graphs, Command Center)
+  blockers:
+    - Catalog lock (operator boundary)
+    - Remote-only inspection; no local execution of npm tests in this agent
+    - PR merges and docs updates operator-gated
+  new_gaps:
+    - GAP-NEXUSCOMMAND2-README-DRIFT-001: README claims no CI; workflow exists
+
+NEXT:
+  objective_id: GAP-RESIDUAL-NEXT-001
+  action: Select and perform bounded non-mutating classification confirmation on next residual from OPERATOR_QUEUE (e.g. sovereign-clean-room open PRs or root CLAIM_STATUS.md residual).
+  reason: Continues highest-value incremental residual work aligning with Governance; advances capability graph without mutation.
+  prerequisites:
+    - This pass record committed
+    - GitHub access
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub get_file_contents (README.md, package.json, .github/workflows/ci.yml), list_branches, list_pull_requests on nexuscommand2
+    - Parent PASS-20261110T180830Z-momentum-closure-residual-001
+    - ADL-Governance docs/OPERATOR_QUEUE.md (updated 2026-12-02)
+    - Live search_repositories total_count=90
+    - This file
