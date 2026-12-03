@@ -1,0 +1,83 @@
+PASS:
+  id: PASS-20261203T031500Z-adl-function-census-audit-001
+  parent_pass: PASS-20261110T210800Z-basilisk-discovery-001
+
+STATE:
+  global_status: RECONSTRUCTED_AND_AUDITED
+  repositories_scanned: 90 (search total)
+  repositories_changed: 1 (this pass record)
+  capabilities_known: prior + adl-function-census module-surface census
+  capabilities_verified: CI green on adl-function-census head 2dfca8aa
+  gaps_remaining: remaining residuals listed in OPERATOR_QUEUE (CFT-v3.0, Sovereign-OS, fantom_trading_bot_2, os-family-constitution-map, etc.)
+
+OBJECTIVE:
+  id: GAP-RESIDUAL-NEXT-001
+  description: Bounded non-mutating audit of residual RESEARCH satellite adl-function-census: tree, README, CI workflow, recent Actions runs. Confirm RESEARCH / Claim ≤1 classification, honest docs, green CI.
+  reason_selected: Next bounded residual from previous pass NEXT; highest-value incremental verification of existing governance census tool without duplication.
+
+DISCOVERY:
+  findings:
+    - adl-function-census is RESEARCH / Claim ≤1 module-surface census tool for priority beyond-repair clusters.
+    - Locked snapshot 2026-09-05: 57 records, ENUMERATED_PUBLIC_REPOS=68; DRIFT note for later total_count=90 (not a re-lock).
+    - Tree: census/ package (engine, inventory, validate, drift), tests/test_census.py, pyproject.toml, CI workflow.
+    - CI: .github/workflows/ci.yml runs python -m census.engine, python -m census, pytest on Python 3.12.
+    - Latest Actions: run 46315585449 success on head 2dfca8aa065656c741f819ddcc2637d7cd397e6d (2026-11-29).
+    - Honest: does not claim live crawler, AST of all repos, or physical correctness; Q-FUNC items NOT_BUILT where appropriate.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261203T031500Z-adl-function-census-audit-001.yaml (new)
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Verified classification of adl-function-census as RESEARCH/Claim≤1 with green CI; residual closed for class termination.
+
+VERIFICATION:
+  tests_run:
+    - get_repository_tree (recursive, 17 items)
+    - get_file_contents README.md, ci.yml
+    - actions_list list_workflow_runs (latest success)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no claim elevation, no mutations beyond this record, history preserved, classifications respected)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - adl-function-census meets RESEARCH class termination: docs, tests, CI present and green; claims capped and honest.
+    - Persistent memory continues via pass YAMLs.
+  failures:
+    - none for this slice
+  decisions:
+    - Record pass in ADL-Nexus; no code changes to target repo.
+    - Prefer reuse; do not duplicate census capability.
+
+REMAINING:
+  incomplete:
+    - Full graphs
+    - Remaining residuals: CFT-v3.0, Sovereign-OS, fantom_trading_bot_2, os-family-constitution-map, etc.
+    - Operator-gated actions
+  blockers:
+    - none for this pass
+  new_gaps:
+    - none
+
+NEXT:
+  objective_id: GAP-RESIDUAL-NEXT-002
+  action: Select next remaining residual from OPERATOR_QUEUE (e.g. Sovereign-OS or os-family-constitution-map), perform bounded non-mutating audit (tree, README, CLAIM_STATUS if present, CI if any), record new pass in ADL-Nexus/docs/passes/.
+  reason: Continues residual classification loop; advances verified knowledge without large changes.
+  prerequisites:
+    - This pass committed
+    - GitHub access retained
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - get_repository_tree adl-function-census recursive
+    - get_file_contents README.md, .github/workflows/ci.yml
+    - actions_list list_workflow_runs (success on 2dfca8aa)
+    - Prior pass PASS-20261110T210800Z-basilisk-discovery-001
+    - This file
