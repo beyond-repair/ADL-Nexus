@@ -1,0 +1,88 @@
+PASS:
+  id: PASS-20261205T002100Z-forge-aegis-deep-audit-011
+  parent_pass: PASS-20261204T143400Z-basilisk-recon-010
+
+STATE:
+  global_status: RECONSTRUCTED
+  repositories_scanned: 90 (prior live total_count)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + forge-aegis deep verification
+  capabilities_verified: prior + forge-aegis unit tests locally executed PASS (10/10)
+  gaps_remaining: residual CLAIM_STATUS (~6), catalog expansion (operator), other pillars deep audit, full graphs, operator-gated actions
+
+OBJECTIVE:
+  id: GAP-DEEP-AUDIT-001
+  description: Bounded deeper inspection of one ACTIVE pillar (forge-aegis): tree, CLAIM_STATUS, CI, tests presence and local execution.
+  reason_selected: Prior recon pass selected this as highest-value next after residual classification largely complete; deepen verification on verified ACTIVE capability.
+
+DISCOVERY:
+  findings:
+    - forge-aegis exists, ACTIVE classification in CLAIM_STATUS.md (Sweep 221, claim software/RUNNABLE SKETCH).
+    - Tree: Python pipeline (aegis_pipeline.py, aegis_validator.py), tests (test_pipeline.py 8 tests, test_validator.py 2 tests), CI workflow, FLS docs, schemas, examples.
+    - CI: .github/workflows/ci.yml runs unit tests + CLI smoke PASS/FAIL paths on ubuntu-latest Python 3.12.
+    - Local clone + execution: python python/tests/test_pipeline.py → 8 passed; python python/tests/test_validator.py → 2 passed. Deterministic hashing, exit codes, path independence confirmed.
+    - No tags/releases. Non-default branches present (not deleted). Dependabot 0 open. License TBD residual.
+    - Allowed claims match implementation: offline directory hash vs FLS v0.1 policy baseline, audit record.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261205T002100Z-forge-aegis-deep-audit-011.yaml (new)
+  commits:
+    - ADL-Nexus: this commit
+  capabilities_added_or_changed:
+    - Verified forge-aegis pipeline tests via local execution. No code change, no claim elevation.
+
+VERIFICATION:
+  tests_run:
+    - Local: python python/tests/test_pipeline.py (8 passed)
+    - Local: python python/tests/test_validator.py (2 passed)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, RESEARCH/ACTIVE preserved, history preserved, no claim elevation, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - forge-aegis is a verified runnable offline integrity sketch (directory SHA256 inventory vs policy, audit output, exit codes 0/2/3).
+    - Tests and CI cover the claimed behavior; local re-execution confirms.
+    - Persistent memory continues via pass records.
+  failures:
+    - none
+  decisions:
+    - Classify forge-aegis tests as VERIFIED (local execution evidence).
+    - Next: similar deep audit on another ACTIVE pillar (sovereign-clean-room preferred) or residual CLAIM_STATUS identification.
+    - No promotion; remains RESEARCH/ACTIVE per governance.
+
+REMAINING:
+  incomplete:
+    - Residual CLAIM_STATUS for ~6 repos
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Deep audits of other pillars (sovereign-clean-room, BlockSwarm, Digital_Double)
+    - Operator-gated tags/releases/PRs/archives
+    - Integration interfaces
+  blockers:
+    - Catalog lock (operator boundary)
+    - Remote-only for most; local execution limited to cloneable public repos
+    - Tag/release/PR/archive operator-gated
+  new_gaps:
+    - GAP-DEEP-AUDIT-002: Bounded deeper inspection of sovereign-clean-room ACTIVE pillar
+
+NEXT:
+  objective_id: GAP-DEEP-AUDIT-002
+  action: Select sovereign-clean-room; inspect tree, CLAIM_STATUS, CI/tests presence; if tests exist, attempt local execution for verification boundary; persist in next pass.
+  reason: Continue incremental deepening of verification on verified ACTIVE capabilities after forge-aegis success.
+  prerequisites:
+    - This pass record committed
+    - GitHub access to public repos
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub search/get_file_contents/get_repository_tree for forge-aegis
+    - Local clone + test execution (10 passed)
+    - Parent PASS-20261204T143400Z-basilisk-recon-010
+    - This file
