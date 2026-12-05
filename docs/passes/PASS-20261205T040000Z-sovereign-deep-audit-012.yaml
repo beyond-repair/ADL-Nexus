@@ -1,0 +1,86 @@
+PASS:
+  id: PASS-20261205T040000Z-sovereign-deep-audit-012
+  parent_pass: PASS-20261205T002100Z-forge-aegis-deep-audit-011
+
+STATE:
+  global_status: RECONSTRUCTED
+  repositories_scanned: 90 (prior live total_count)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + sovereign-clean-room deep verification
+  capabilities_verified: prior + sovereign-clean-room unit tests locally executed PASS (140 passed, 5 skipped)
+  gaps_remaining: residual CLAIM_STATUS (~5), catalog expansion (operator), other pillars deep audit, full graphs, operator-gated actions
+
+OBJECTIVE:
+  id: GAP-DEEP-AUDIT-002
+  description: Bounded deeper inspection of one ACTIVE pillar (sovereign-clean-room): tree, CLAIM_STATUS, CI, tests presence and local execution.
+  reason_selected: NEXT from PASS-20261205T002100Z-forge-aegis-deep-audit-011. Highest-value bounded slice: deepen verification on verified ACTIVE capability after forge-aegis success.
+
+DISCOVERY:
+  findings:
+    - sovereign-clean-room exists, ACTIVE classification in CLAIM_STATUS.md (claim ≤1, RUNNABLE SKETCH).
+    - Tree: core/, bridge/, tests/ (29 test files), .github/workflows/python-tests.yml, CLAIM_STATUS.md, README.md, schemas, skills, etc.
+    - CI workflow present for python tests.
+    - Local clone + execution: pytest -q → 140 passed, 5 skipped in 3.84s. No failures.
+    - Explicit non-claims preserved. No production/AGI claims.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261205T040000Z-sovereign-deep-audit-012.yaml (new)
+  commits:
+    - ADL-Nexus: this commit
+  capabilities_added_or_changed:
+    - Verified sovereign-clean-room test suite via local execution (140/140 passed + skips). No code change, no claim elevation.
+
+VERIFICATION:
+  tests_run:
+    - Local: python -m pytest -q (140 passed, 5 skipped)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, ACTIVE preserved, history preserved, no claim elevation, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - sovereign-clean-room is a verified runnable offline cognitive substrate sketch with substantial test coverage (140 passed).
+    - CI present; local re-execution confirms tests pass.
+    - Persistent memory continues via pass records.
+  failures:
+    - none
+  decisions:
+    - Classify sovereign-clean-room tests as VERIFIED (local execution evidence).
+    - Next: similar deep audit on another ACTIVE pillar (BlockSwarm or Digital_Double preferred) or residual CLAIM_STATUS identification.
+    - No promotion; remains ACTIVE per governance under claim ≤1.
+
+REMAINING:
+  incomplete:
+    - Residual CLAIM_STATUS for ~5 repos
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Deep audits of other pillars (BlockSwarm, Digital_Double)
+    - Operator-gated tags/releases/PRs/archives
+    - Integration interfaces
+  blockers:
+    - Catalog lock (operator boundary)
+    - Remote-only for most; local execution limited to cloneable public repos
+    - Tag/release/PR/archive operator-gated
+  new_gaps:
+    - GAP-DEEP-AUDIT-003: Bounded deeper inspection of BlockSwarm ACTIVE pillar
+
+NEXT:
+  objective_id: GAP-DEEP-AUDIT-003
+  action: Select BlockSwarm; inspect tree, CLAIM_STATUS, CI/tests presence; if tests exist, attempt local execution for verification boundary; persist in next pass.
+  reason: Continue incremental deepening of verification on verified ACTIVE capabilities after sovereign-clean-room success.
+  prerequisites:
+    - This pass record committed
+    - GitHub access to public repos
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub search/get_file_contents/get_repository_tree for sovereign-clean-room
+    - Local clone + pytest execution (140 passed, 5 skipped)
+    - Parent PASS-20261205T002100Z-forge-aegis-deep-audit-011
+    - This file
