@@ -1,0 +1,86 @@
+PASS:
+  id: PASS-20261206T221500Z-basilisk-forge-aegis-deep-audit-016
+  parent_pass: PASS-20261206T211200Z-basilisk-sunder-deep-audit-015
+
+STATE:
+  global_status: RECONSTRUCTED
+  repositories_scanned: 90 (prior)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + forge-aegis deep verification
+  capabilities_verified: prior + forge-aegis tests locally executed PASS (10 passed, 0 failed)
+  gaps_remaining: residual CLAIM_STATUS (~5), catalog expansion (operator), other pillars deep audit, full graphs, operator-gated actions
+
+OBJECTIVE:
+  id: GAP-DEEP-AUDIT-006
+  description: Bounded deeper inspection of one RESEARCH/ACTIVE-adjacent pillar (forge-aegis): tree, CLAIM_STATUS, CI, tests presence and local execution.
+  reason_selected: NEXT from PASS-20261206T211200Z-basilisk-sunder-deep-audit-015. Prefer forge-aegis as high-value bounded slice (ACTIVE runnable sketch with tests).
+
+DISCOVERY:
+  findings:
+    - forge-aegis exists, ACTIVE classification in CLAIM_STATUS.md (software / RUNNABLE SKETCH).
+    - Tree: python/ (aegis_pipeline.py, aegis_validator.py, tests/), examples/, fls/ (draft spec), schemas/, docs/, .github/workflows/ci.yml, pyproject.toml.
+    - CI workflow present (unit tests + CLI smokes).
+    - Local clone + python3 python/tests/test_validator.py (2 passed); python3 python/tests/test_pipeline.py (8 passed); total 10 passed, 0 failed. No third-party deps required.
+    - Explicit non-claims preserved (not complete Nehemiah host, not kernel agent, not Forge compiler, no crypto signing, no sovereign integration). No claim elevation.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261206T221500Z-basilisk-forge-aegis-deep-audit-016.yaml (new)
+  commits:
+    - ADL-Nexus: this commit
+  capabilities_added_or_changed:
+    - Verified forge-aegis test suite via local execution (10/10 passed). No code change, no claim elevation.
+
+VERIFICATION:
+  tests_run:
+    - Local: test_validator.py (2 passed); test_pipeline.py (8 passed)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, ACTIVE preserved, history preserved, claim software/sketch preserved, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - forge-aegis is a verified runnable offline Python reference pipeline for FLS/AEGIS v0.1 vertical slice: deterministic hashing, policy comparison, audit records. Tests confirm determinism, exit codes, strict inventory, CLI.
+    - CI present; local re-execution confirms tests pass.
+    - Persistent memory continues via pass records.
+  failures:
+    - none
+  decisions:
+    - Classify forge-aegis tests as VERIFIED (local execution evidence).
+    - Next: similar deep audit on another pillar or residual CLAIM_STATUS identification / graph expansion.
+    - No promotion beyond current ACTIVE/software sketch; remains under claim caps.
+
+REMAINING:
+  incomplete:
+    - Residual CLAIM_STATUS for ~5 repos
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Deep audits of other pillars
+    - Operator-gated tags/releases/PRs/archives
+    - Integration interfaces
+  blockers:
+    - Catalog lock (operator boundary)
+    - Remote-only for most; local execution limited to cloneable public repos with available tooling
+    - Tag/release/PR/archive operator-gated
+  new_gaps:
+    - GAP-DEEP-AUDIT-007: Bounded deeper inspection of next pillar (e.g. residual CLAIM_STATUS repos or sovereign-clean-room)
+
+NEXT:
+  objective_id: GAP-DEEP-AUDIT-007
+  action: Select next pillar (prefer residual CLAIM_STATUS or sovereign-clean-room); inspect tree, CLAIM_STATUS, CI/tests presence; if tests exist, attempt local execution for verification boundary; persist in next pass.
+  reason: Continue incremental deepening of verification on verified capabilities after forge-aegis success.
+  prerequisites:
+    - This pass record committed
+    - GitHub access to public repos
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub get_file_contents / tree for forge-aegis
+    - Local clone + python3 tests (10 passed, 0 failed)
+    - Parent PASS-20261206T211200Z-basilisk-sunder-deep-audit-015
+    - This file
