@@ -1,0 +1,85 @@
+PASS:
+  id: PASS-20261207T231000Z-basilisk-sovereign-deep-audit-017
+  parent_pass: PASS-20261206T221500Z-basilisk-forge-aegis-deep-audit-016
+
+STATE:
+  global_status: RECONSTRUCTED
+  repositories_scanned: 90 (live search total_count=90)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + sovereign-clean-room deep verification
+  capabilities_verified: prior + sovereign-clean-room tests locally executed PASS (140 passed, 5 skipped)
+  gaps_remaining: residual CLAIM_STATUS (~5), catalog expansion (operator), other pillars deep audit, full graphs, operator-gated actions
+
+OBJECTIVE:
+  id: GAP-DEEP-AUDIT-007
+  description: Bounded deeper inspection of sovereign-clean-room (ACTIVE runnable sketch / offline cognitive substrate): tree, CLAIM_STATUS, CI, tests presence and local execution.
+  reason_selected: NEXT from PASS-20261206T221500Z-basilisk-forge-aegis-deep-audit-016. Prefer sovereign-clean-room as high-value bounded slice (canonical SEEM substrate, ACTIVE, tests present).
+
+DISCOVERY:
+  findings:
+    - sovereign-clean-room exists, ACTIVE classification in CLAIM_STATUS.md (Claim ≤ 1, RUNNABLE SKETCH — not complete product or AGI). Last verified 2026-12-02.
+    - Tree: core/ (clean_room_cli.py, memory, ledger, vsa, memskill, physics, shacl, z3, etc.), tests/ implied, docs/, schemas/, skills/, .github/workflows/python-tests.yml, requirements.txt, manifests/CONSTITUTION_v1.3.md.
+    - CI workflow present; latest main run 46971817268 success (2026-12-02).
+    - Local clone + pip install -r requirements.txt + python3 -m pytest tests/ -q: 140 passed, 5 skipped in 4.07s. No failures.
+    - Explicit non-claims preserved (not a mind; decorative bars not measurements; unsigned skills rejected; network_access=FALSE). No claim elevation.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261207T231000Z-basilisk-sovereign-deep-audit-017.yaml (new)
+  commits:
+    - ADL-Nexus: this commit
+  capabilities_added_or_changed:
+    - Verified sovereign-clean-room test suite via local execution (140/140 passed + 5 skipped). No code change, no claim elevation.
+
+VERIFICATION:
+  tests_run:
+    - Local: pytest tests/ (140 passed, 5 skipped)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, ACTIVE preserved, history preserved, claim ≤1/sketch preserved, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - sovereign-clean-room is a verified runnable offline Python cognitive substrate sketch with cryptographic gates, memory/ledger/VSA/memskill, CI green, local tests 140 passed.
+    - Persistent memory continues via pass records.
+  failures:
+    - none
+  decisions:
+    - Classify sovereign-clean-room tests as VERIFIED (local execution evidence).
+    - Next: similar deep audit on another residual pillar or residual CLAIM_STATUS identification / graph expansion.
+    - No promotion beyond current ACTIVE/Claim ≤1; remains under claim caps.
+
+REMAINING:
+  incomplete:
+    - Residual CLAIM_STATUS for ~5 repos
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Deep audits of other pillars
+    - Operator-gated tags/releases/PRs/archives
+    - Integration interfaces
+  blockers:
+    - Catalog lock (operator boundary)
+    - Remote-only for most; local execution limited to cloneable public repos with available tooling
+    - Tag/release/PR/archive operator-gated
+  new_gaps:
+    - GAP-DEEP-AUDIT-008: Bounded deeper inspection of next pillar (e.g. residual CLAIM_STATUS repos or Digital_Double_virtual_workforce)
+
+NEXT:
+  objective_id: GAP-DEEP-AUDIT-008
+  action: Select next pillar (prefer residual CLAIM_STATUS or Digital_Double_virtual_workforce); inspect tree, CLAIM_STATUS, CI/tests presence; if tests exist, attempt local execution for verification boundary; persist in next pass.
+  reason: Continue incremental deepening of verification on verified capabilities after sovereign-clean-room success.
+  prerequisites:
+    - This pass record committed
+    - GitHub access to public repos
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub get_repository_tree / get_file_contents / actions_list for sovereign-clean-room
+    - Local clone + pip + pytest (140 passed, 5 skipped)
+    - Parent PASS-20261206T221500Z-basilisk-forge-aegis-deep-audit-016
+    - This file
