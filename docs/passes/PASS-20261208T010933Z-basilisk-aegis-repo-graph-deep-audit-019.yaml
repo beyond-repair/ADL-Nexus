@@ -1,0 +1,87 @@
+PASS:
+  id: PASS-20261208T010933Z-basilisk-aegis-repo-graph-deep-audit-019
+  parent_pass: PASS-20261208T001500Z-basilisk-atomicdreamlabs11-deep-audit-018
+
+STATE:
+  global_status: RECONSTRUCTED
+  repositories_scanned: 90 (live search total_count=90)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + aegis-repo-graph deep verification
+  capabilities_verified: prior + aegis-repo-graph tests locally executed PASS (12 passed)
+  gaps_remaining: residual CLAIM_STATUS (~5), catalog expansion (operator), other pillars deep audit, full graphs, operator-gated actions, 1 residual test failure in atomicdreamlabs1.1
+
+OBJECTIVE:
+  id: GAP-DEEP-AUDIT-009
+  description: Bounded deeper inspection of aegis-repo-graph (RESEARCH claim-capped deterministic Artifact Graph validator of a dated catalog): tree, CLAIM_STATUS, CI, tests presence and local execution.
+  reason_selected: NEXT from PASS-20261208T001500Z-basilisk-atomicdreamlabs11-deep-audit-018. Prefer residual high-value graph surface (aegis-repo-graph) with prior CI and tests.
+
+DISCOVERY:
+  findings:
+    - aegis-repo-graph exists, RESEARCH classification in CLAIM_STATUS.md (Tool claim ≤1; catalog integer claim 3 is snapshot data only; not live crawler or production AEGIS).
+    - Tree: graph/ (engine, catalog, drift, etc.), tests/test_graph.py, docs/, .github/workflows/ci.yml, pyproject.toml, requirements.txt (pytest==9.0.3).
+    - CI workflow present; latest main run 47665488993 success on head 6ae500c7a05a129a1cd334fa0e001320eb1b48e2 (2026-12-06).
+    - Local clone + pip install pytest==9.0.3 + python -m pytest tests/ -q: 12 passed in 0.09s. No failures.
+    - Explicit non-claims preserved (not live completeness, not FLS production, not SUPERSEDES of census or forge-aegis). Catalog rows unchanged. No claim elevation.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261208T010933Z-basilisk-aegis-repo-graph-deep-audit-019.yaml (new)
+  commits:
+    - ADL-Nexus: this commit
+  capabilities_added_or_changed:
+    - Verified aegis-repo-graph test suite via local execution (12/12 passed). No code change, no claim elevation.
+
+VERIFICATION:
+  tests_run:
+    - Local: pytest tests/ (12 passed)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, RESEARCH preserved, history preserved, claim ≤1 preserved, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - aegis-repo-graph is a verified RESEARCH deterministic validator of a frozen 2026-09-04 catalog (73 artifacts, 21 relationships) with green CI and local tests 12 passed.
+    - Persistent memory continues via pass records.
+  failures:
+    - none
+  decisions:
+    - Classify aegis-repo-graph tests as VERIFIED (local execution evidence).
+    - Next: similar deep audit on another residual pillar or residual CLAIM_STATUS identification / graph expansion, or address known test residual in atomicdreamlabs1.1 if highest-value.
+    - No promotion beyond current RESEARCH/Claim ≤1; remains under claim caps. Catalog expansion remains operator-gated.
+
+REMAINING:
+  incomplete:
+    - Residual CLAIM_STATUS for ~5 repos
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Deep audits of other pillars
+    - Operator-gated tags/releases/PRs/archives
+    - Integration interfaces
+    - 1 residual test failure in atomicdreamlabs1.1 (migration-plan.test.mjs)
+  blockers:
+    - Catalog lock (operator boundary)
+    - Remote-only for most; local execution limited to cloneable public repos with available tooling
+    - Tag/release/PR/archive operator-gated
+  new_gaps:
+    - GAP-DEEP-AUDIT-010: Bounded deeper inspection of next pillar (e.g. residual CLAIM_STATUS repos or forge-aegis residual)
+    - GAP-TEST-RESIDUAL-001 remains open
+
+NEXT:
+  objective_id: GAP-DEEP-AUDIT-010
+  action: Select next pillar (prefer residual CLAIM_STATUS identification or another high-value residual like forge-aegis or Digital_Double); inspect tree, CLAIM_STATUS, CI/tests presence; if tests exist, attempt local execution for verification boundary; persist in next pass.
+  reason: Continue incremental deepening of verification on residual capabilities after aegis-repo-graph success.
+  prerequisites:
+    - This pass record committed
+    - GitHub access to public repos
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub get_repository_tree / get_file_contents / actions_list for aegis-repo-graph
+    - Local clone + pip + pytest (12 passed)
+    - Parent PASS-20261208T001500Z-basilisk-atomicdreamlabs11-deep-audit-018
+    - This file
