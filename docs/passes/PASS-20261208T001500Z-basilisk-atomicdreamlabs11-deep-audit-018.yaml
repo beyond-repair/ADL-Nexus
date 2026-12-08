@@ -1,0 +1,87 @@
+PASS:
+  id: PASS-20261208T001500Z-basilisk-atomicdreamlabs11-deep-audit-018
+  parent_pass: PASS-20261207T231000Z-basilisk-sovereign-deep-audit-017
+
+STATE:
+  global_status: RECONSTRUCTED
+  repositories_scanned: 90 (live search total_count=90)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + atomicdreamlabs1.1 deep verification
+  capabilities_verified: prior + atomicdreamlabs1.1 typecheck PASS; tests 150 passed / 1 failed (local)
+  gaps_remaining: residual CLAIM_STATUS (~5), catalog expansion (operator), other pillars deep audit, full graphs, operator-gated actions, 1 residual test failure
+
+OBJECTIVE:
+  id: GAP-DEEP-AUDIT-008
+  description: Bounded deeper inspection of atomicdreamlabs1.1 (RESEARCH experimental web/office UI for ADL-Nexus): tree, CLAIM_STATUS, CI, tests presence and local execution.
+  reason_selected: NEXT from PASS-20261207T231000Z-basilisk-sovereign-deep-audit-017. Prefer residual/high-value experimental surface with prior CI mentions; has tests and CI workflow.
+
+DISCOVERY:
+  findings:
+    - atomicdreamlabs1.1 exists, RESEARCH classification in CLAIM_STATUS.md (Claim 0–1 experimental web front / Grok App Builder workspace; canonical pointer ADL-Nexus Python kernel).
+    - Tree: src/, server/, scripts/, .github/workflows/ci.yml, package.json (typecheck + node:test), migrations/, etc. CI: npm ci + typecheck + test.
+    - Local clone + npm install --legacy-peer-deps + npm run typecheck: PASS (tsc --noEmit).
+    - npm test: 151 tests; 150 passed, 1 failed (scripts/migration-plan.test.mjs: "the auth schema ships outside the globbed directory").
+    - Explicit non-claims preserved (not canonical kernel, not production product/AGI). No claim elevation.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261208T001500Z-basilisk-atomicdreamlabs11-deep-audit-018.yaml (new)
+  commits:
+    - ADL-Nexus: this commit
+  capabilities_added_or_changed:
+    - Verified atomicdreamlabs1.1 typecheck PASS and test suite (150/151 passed) via local execution. No code change, no claim elevation.
+
+VERIFICATION:
+  tests_run:
+    - Local: npm run typecheck (PASS); npm test (150 passed, 1 failed)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, RESEARCH preserved, history preserved, claim 0–1 preserved, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - atomicdreamlabs1.1 is a verified experimental TypeScript/TanStack Start office UI sketch with CI workflow; local typecheck clean, tests nearly all pass (1 residual schema location failure).
+    - Persistent memory continues via pass records.
+  failures:
+    - 1 test failure in migration-plan.test.mjs (auth schema location); not fixed this pass (bounded audit only).
+  decisions:
+    - Classify typecheck as VERIFIED; tests as mostly VERIFIED with known residual failure.
+    - Next: similar deep audit on another residual pillar or residual CLAIM_STATUS identification / graph expansion, or address known test residual if highest-value.
+    - No promotion beyond current RESEARCH/Claim 0–1; remains under claim caps.
+
+REMAINING:
+  incomplete:
+    - Residual CLAIM_STATUS for ~5 repos
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Deep audits of other pillars
+    - Operator-gated tags/releases/PRs/archives
+    - Integration interfaces
+    - 1 residual test failure in atomicdreamlabs1.1
+  blockers:
+    - Catalog lock (operator boundary)
+    - Remote-only for most; local execution limited to cloneable public repos with available tooling
+    - Tag/release/PR/archive operator-gated
+  new_gaps:
+    - GAP-DEEP-AUDIT-009: Bounded deeper inspection of next pillar (e.g. residual CLAIM_STATUS repos or aegis-repo-graph)
+    - GAP-TEST-RESIDUAL-001: Investigate/fix auth schema location failure in atomicdreamlabs1.1 migration-plan.test.mjs
+
+NEXT:
+  objective_id: GAP-DEEP-AUDIT-009
+  action: Select next pillar (prefer residual CLAIM_STATUS identification or aegis-repo-graph); inspect tree, CLAIM_STATUS, CI/tests presence; if tests exist, attempt local execution for verification boundary; persist in next pass.
+  reason: Continue incremental deepening of verification on residual capabilities after atomicdreamlabs1.1 audit.
+  prerequisites:
+    - This pass record committed
+    - GitHub access to public repos
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub get_repository_tree / get_file_contents for atomicdreamlabs1.1
+    - Local clone + npm install + typecheck + npm test (150 passed, 1 failed)
+    - Parent PASS-20261207T231000Z-basilisk-sovereign-deep-audit-017
+    - This file
