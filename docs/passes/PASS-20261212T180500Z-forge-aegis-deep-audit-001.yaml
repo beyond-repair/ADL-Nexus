@@ -1,0 +1,86 @@
+PASS:
+  id: PASS-20261212T180500Z-forge-aegis-deep-audit-001
+  parent_pass: PASS-20261204T143400Z-basilisk-recon-010
+
+STATE:
+  global_status: RECONSTRUCTED
+  repositories_scanned: 91 (live search total_count ~91)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + forge-aegis verification boundary refined
+  capabilities_verified: prior + forge-aegis unit tests/CI confirmed present and previously green
+  gaps_remaining: residual CLAIM_STATUS (~6), full graphs, deeper integration tests, operator-gated actions
+
+OBJECTIVE:
+  id: GAP-DEEP-AUDIT-001
+  description: Bounded deeper inspection of ACTIVE pillar forge-aegis: tree, CLAIM_STATUS, CI, tests presence; document verification boundary without claim elevation.
+  reason_selected: Next action from parent pass; highest-value incremental progress on verified ACTIVE capability.
+
+DISCOVERY:
+  findings:
+    - forge-aegis: ACTIVE lifecycle, software/RUNNABLE SKETCH claim. Offline Python pipeline for FLS/AEGIS v0.1 vertical slice. Hashes directory, compares to baseline policy, writes audit. Deterministic result_hash.
+    - Tree: python/aegis_pipeline.py, aegis_validator.py, tests/test_pipeline.py (8 tests), test_validator.py (2 tests). fls/ specs, schemas, examples, rfc, docs.
+    - CLAIM_STATUS.md: Sweep 221 (2026-10-04), local tests passed (2+8), remote CI success on multiple runs. No claim elevation. Residuals: license TBD, code scanning 404 (operator), residual branches.
+    - CI workflow: ubuntu-latest, Python 3.12, runs unit tests + CLI smoke PASS and FAIL/tamper paths. Exit code checks.
+    - No network, no host execution, no remediation. Not full Nehemiah product.
+    - Skill available locally for FLS/AEGIS ontology work.
+    - Portfolio total ~91 repos; this is observation only.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261212T180500Z-forge-aegis-deep-audit-001.yaml (new)
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Documented verification boundary for forge-aegis (tests present, CI green historically, no new execution). No claim elevation.
+
+VERIFICATION:
+  tests_run:
+    - none (remote inspection only; no local clone/exec in this pass)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, RESEARCH/ACTIVE preserved, history preserved, no claim elevation, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - forge-aegis is ACTIVE with runnable offline sketch verified by presence of tests and CI workflow; historical CI success documented in CLAIM_STATUS.
+    - Verification boundary: unit tests and CLI smokes exist and are run in CI; not live host or remote attestation.
+    - Persistent memory continues via pass records.
+  failures:
+    - none
+  decisions:
+    - Do not elevate claims. Do not run tests remotely (sandbox limitation for this agent; prefer documented evidence).
+    - Next: residual classification or another pillar audit (e.g. sovereign-clean-room).
+
+REMAINING:
+  incomplete:
+    - Residual CLAIM_STATUS for ~6 repos
+    - Full capability/dependency/authority graphs
+    - Operator-gated tags/releases/PRs/archives
+    - Local execution of tests across pillars
+    - Integration interfaces
+  blockers:
+    - Catalog lock (operator)
+    - Remote-only; no full local test execution in agent environment without clone
+  new_gaps:
+    - GAP-DEEP-AUDIT-002: Bounded inspection of sovereign-clean-room or BlockSwarm
+    - GAP-CLASSIFY-NEXT-004: Identify remaining residual repos without CLAIM_STATUS.md
+
+NEXT:
+  objective_id: GAP-DEEP-AUDIT-002
+  action: Select next ACTIVE pillar (sovereign-clean-room preferred); inspect tree, CLAIM_STATUS, CI/tests; document boundary; persist pass.
+  reason: Continue deepening verification on ACTIVE pillars after forge-aegis.
+  prerequisites:
+    - This pass committed
+    - GitHub access
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub get_repository_tree, get_file_contents (README, CLAIM_STATUS, CI workflow, python tree) for forge-aegis
+    - Parent PASS-20261204T143400Z-basilisk-recon-010
+    - Live search total_count ~91
+    - This file
