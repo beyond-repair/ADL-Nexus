@@ -1,0 +1,89 @@
+PASS:
+  id: PASS-20261213T151000Z-legionos-residual-001
+  parent_pass: PASS-20261213T141300Z-open-energy-fusion-residual-001
+
+STATE:
+  global_status: RECONSTRUCTED_AND_RESIDUAL_CONFIRMED
+  repositories_scanned: 91 (portfolio stable)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + LegionOS residual reconfirmed
+  capabilities_verified: prior + docs/CI presence on this residual (not executed here)
+  gaps_remaining: many (full graphs, remaining residuals, operator-gated items, test execution)
+
+OBJECTIVE:
+  id: GAP-RESIDUAL-LEGIONOS-001
+  description: Bounded non-mutating classification confirmation of LegionOS residual, aligning with OPERATOR_QUEUE optional residual items.
+  reason_selected: Highest-value next residual slice per last pass next action and Governance queue; advances capability graph without mutation or claim elevation. LegionOS is a documented RESEARCH sketch in OS-family.
+
+DISCOVERY:
+  findings:
+    - LegionOS: RESEARCH lifecycle, Claim level 0 (unvalidated concept sketch / architectural notes only). Explicit non-claims for autonomy, profitability, production OS, revenue system.
+    - Structure confirmed: README.md (claim-capped banners), CLAIM_STATUS.md (RESEARCH/0, last from prior pass), GOVERNANCE.md, RESEARCH.md, SECURITY.md, docs/ (architecture.md, interfaces.md, open-questions.md, security.md), tests/test_docs.py, .github/workflows/ci.yml (pytest docs-presence on Python 3.12).
+    - No brains/, knowledge_graph/, sandbox/, or implementation modules present. Target sketch only.
+    - Related to other OS-family RESEARCH sketches (RealityOS, Sovereign-OS, SovereignOS). Auto_Legion SUPERSEDED toward sovereign-clean-room.
+    - Termination conditions partially MET for RESEARCH class (docs, claim cap, CI present); promotion to ACTIVE blocked. No unsupported claims.
+    - Aligns with ADL-Governance OPERATOR_QUEUE. Portfolio ~91 retained. Catalog lock respected.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261213T151000Z-legionos-residual-001.yaml (new)
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Confirmed residual classification for LegionOS: RESEARCH / Claim 0 / docs-only concept sketch. No elevation.
+
+VERIFICATION:
+  tests_run:
+    - github___get_repository_tree (recursive), get_file_contents (README.md, CLAIM_STATUS.md, ci.yml) on LegionOS
+    - Prior pass records and OPERATOR_QUEUE inspected
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, RESEARCH classifications preserved, history preserved, no claim elevation, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - LegionOS residual holds as RESEARCH unvalidated concept sketch with locked Claim 0; CI for docs presence present. No implementation of holarchy layers.
+    - Governance OPERATOR_QUEUE continues residual sweeps; Nexus pass records enable fresh-agent continuity.
+    - Persistent memory via pass YAMLs + Governance docs constitutes system memory.
+  failures:
+    - none
+  decisions:
+    - Persist this confirmation in Nexus for continuity.
+    - Do not expand locked catalog or elevate claims.
+    - Next bounded slice: another residual from OPERATOR_QUEUE (e.g. btc-adl-trader or remaining RESEARCH satellite).
+
+REMAINING:
+  incomplete:
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Creation of residual tags/releases (operator)
+    - Merge of residual PRs (operator)
+    - Execution of existing tests across residuals
+    - Integration interfaces (kernel, graphs, Command Center)
+    - Remaining unaudited residuals
+  blockers:
+    - Catalog lock (operator boundary)
+    - Remote-only inspection; no local execution of tests in this agent
+    - Tag/release creation and PR merges operator-gated
+  new_gaps:
+    - none major; residual classification continues incrementally
+
+NEXT:
+  objective_id: GAP-RESIDUAL-NEXT-001
+  action: Select and perform bounded non-mutating classification confirmation on next residual from OPERATOR_QUEUE or portfolio (e.g. btc-adl-trader or next RESEARCH satellite not recently reconfirmed).
+  reason: Continues highest-value incremental residual work aligning with Governance; advances capability graph without mutation.
+  prerequisites:
+    - This pass record committed
+    - GitHub access
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub get_repository_tree and get_file_contents on LegionOS (README, CLAIM_STATUS, ci.yml)
+    - ADL-Governance OPERATOR_QUEUE.md
+    - Parent PASS-20261213T141300Z-open-energy-fusion-residual-001
+    - This file
