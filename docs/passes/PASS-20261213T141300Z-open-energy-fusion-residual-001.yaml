@@ -1,0 +1,89 @@
+PASS:
+  id: PASS-20261213T141300Z-open-energy-fusion-residual-001
+  parent_pass: PASS-20261110T210800Z-basilisk-discovery-001
+
+STATE:
+  global_status: RECONSTRUCTED_AND_RESIDUAL_CONFIRMED
+  repositories_scanned: 91 (portfolio stable)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + Open-Energy-Fusion residual reconfirmed
+  capabilities_verified: prior + docs/CI presence on this residual (not executed here)
+  gaps_remaining: many (full graphs, remaining residuals, operator-gated items, test execution)
+
+OBJECTIVE:
+  id: GAP-RESIDUAL-OPEN-ENERGY-FUSION-001
+  description: Bounded non-mutating classification confirmation of Open-Energy-Fusion residual, aligning with latest Governance Sweep-2026-12-13-004.
+  reason_selected: Highest-value next residual slice per OPERATOR_QUEUE latest update and established residual classification loop; advances capability graph without mutation or claim elevation.
+
+DISCOVERY:
+  findings:
+    - Open-Energy-Fusion: RESEARCH lifecycle, Claim level ≤1 (specification + simulation only). Explicit non-claims for thrust, energy extraction, AGI, production autonomy, hardware results.
+    - Structure confirmed: src/energyos/ (controller, graph, simulate, report, __main__), tests/ (test_cli, test_controller), sim/results/campaign_v0.1.{json,md}, .github/workflows/ci.yml (pytest + campaign smoke), CLAIM_STATUS.md (RESEARCH/≤1, last verified 2026-11-29), GOVERNANCE.md, docs/ complete (ARCHITECTURE, AUDIT, CLAIM_CAP, etc.), protocols/, firmware/ placeholder.
+    - README banners RESEARCH/Claim ≤1; campaign results show mixed outcomes (not universally superior); tests verify committed results.
+    - Termination conditions MET for RESEARCH class under claim discipline. No unsupported claims.
+    - Aligns with ADL-Governance SWEEP_HISTORY 2026-12-13T14:00 UTC entry. Portfolio ~91 retained. Catalog lock respected.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261213T141300Z-open-energy-fusion-residual-001.yaml (new)
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Confirmed residual classification for Open-Energy-Fusion: RESEARCH / Claim ≤1 / simulation-only. No elevation. Termination MET.
+
+VERIFICATION:
+  tests_run:
+    - github___get_repository_tree (recursive), get_file_contents (README.md, CLAIM_STATUS.md) on Open-Energy-Fusion
+    - get_file_contents on ADL-Governance OPERATOR_QUEUE.md and SWEEP_HISTORY.md
+    - Prior pass records inspected
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, RESEARCH classifications preserved, history preserved, no claim elevation, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - Open-Energy-Fusion residual holds as RESEARCH conceptual/simulation framework with locked non-claims; CI and tests present for bookkeeping and campaign verification.
+    - Governance OPERATOR_QUEUE and SWEEP_HISTORY continue residual sweeps as of 2026-12-13; Nexus pass records enable fresh-agent continuity.
+    - Persistent memory via pass YAMLs + Governance docs constitutes system memory.
+  failures:
+    - none
+  decisions:
+    - Persist this confirmation in Nexus for continuity.
+    - Do not expand locked catalog or elevate claims.
+    - Next bounded slice: another residual from OPERATOR_QUEUE or remaining RESEARCH satellite.
+
+REMAINING:
+  incomplete:
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Creation of residual tags/releases (operator)
+    - Merge of residual PRs (operator)
+    - Execution of existing tests across residuals
+    - Integration interfaces (kernel, graphs, Command Center)
+    - Remaining unaudited residuals
+  blockers:
+    - Catalog lock (operator boundary)
+    - Remote-only inspection; no local execution of tests in this agent
+    - Tag/release creation and PR merges operator-gated
+  new_gaps:
+    - none major; residual classification continues incrementally
+
+NEXT:
+  objective_id: GAP-RESIDUAL-NEXT-001
+  action: Select and perform bounded non-mutating classification confirmation on next residual from OPERATOR_QUEUE or portfolio (e.g. next RESEARCH satellite not recently reconfirmed).
+  reason: Continues highest-value incremental residual work aligning with Governance; advances capability graph without mutation.
+  prerequisites:
+    - This pass record committed
+    - GitHub access
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub get_repository_tree and get_file_contents on Open-Energy-Fusion (README, CLAIM_STATUS)
+    - ADL-Governance OPERATOR_QUEUE.md (updated 2026-12-13T14:00) and SWEEP_HISTORY.md
+    - Parent PASS-20261110T210800Z-basilisk-discovery-001
+    - This file
