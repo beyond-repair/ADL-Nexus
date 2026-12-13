@@ -1,0 +1,89 @@
+PASS:
+  id: PASS-20261213T161500Z-btc-adl-trader-residual-001
+  parent_pass: PASS-20261213T151000Z-legionos-residual-001
+
+STATE:
+  global_status: RECONSTRUCTED_AND_RESIDUAL_CONFIRMED
+  repositories_scanned: 91 (portfolio stable)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + btc-adl-trader residual reconfirmed
+  capabilities_verified: prior + docs/claim presence on this residual (tests not executed here)
+  gaps_remaining: many (full graphs, remaining residuals, operator-gated items, test execution, optional README/CI)
+
+OBJECTIVE:
+  id: GAP-RESIDUAL-BTC-ADL-TRADER-001
+  description: Bounded non-mutating classification confirmation of btc-adl-trader residual, aligning with parent pass NEXT and OPERATOR_QUEUE optional items.
+  reason_selected: Highest-value next residual slice per last pass next action and Governance queue; advances capability graph without mutation or claim elevation. Recent repo with existing CLAIM_STATUS.
+
+DISCOVERY:
+  findings:
+    - btc-adl-trader: RESEARCH lifecycle, Claim level ≤1 (experimental Grok App Builder / Vite + TanStack Start workspace with trading UI, simulation, and indicator modules). Explicit non-claims for live trading, real fund movement, production execution, verified profitability.
+    - Structure confirmed: CLAIM_STATUS.md present (last verified 2026-12-12); package.json with comprehensive test script covering src/lib/trading/* (RSI, portfolio, venues, coinbase, etc.), auth, ledger, and scripts; numerous *.test.ts and *.test.mjs; .grok/ skills and references; no README.md; no .github/workflows observed.
+    - Allowed claims limited to presence of TypeScript/React trading modules and associated unit tests. Termination conditions partially MET for RESEARCH class (docs + claim cap present; tests in structure).
+    - Aligns with ADL-Governance OPERATOR_QUEUE and prior classification passes (e.g. 2026-12-12). Portfolio ~91 retained. Catalog lock respected.
+    - Related to other trading sketches (btc-trading, etc.); no production claims.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261213T161500Z-btc-adl-trader-residual-001.yaml (new)
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Confirmed residual classification for btc-adl-trader: RESEARCH / Claim ≤1 / experimental App Builder workspace with simulation modules and tests. No elevation.
+
+VERIFICATION:
+  tests_run:
+    - github___get_repository_tree (recursive), get_file_contents (CLAIM_STATUS.md, package.json) on btc-adl-trader
+    - Prior pass records and OPERATOR_QUEUE inspected
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no catalog mutation, RESEARCH classifications preserved, history preserved, no claim elevation, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - btc-adl-trader residual holds as RESEARCH experimental workspace with locked Claim ≤1; CLAIM_STATUS and test structure present. No live trading claims.
+    - Governance OPERATOR_QUEUE continues residual sweeps; Nexus pass records enable fresh-agent continuity.
+    - Persistent memory via pass YAMLs + Governance docs constitutes system memory.
+  failures:
+    - none
+  decisions:
+    - Persist this confirmation in Nexus for continuity.
+    - Do not expand locked catalog or elevate claims.
+    - Next bounded slice: another residual from OPERATOR_QUEUE (e.g. remaining RESEARCH satellite or optional docs/CI under claim discipline).
+
+REMAINING:
+  incomplete:
+    - Catalog registration of post-lock repos (operator)
+    - Full capability/dependency/authority graphs beyond locked snapshot
+    - Creation of residual tags/releases (operator)
+    - Merge of residual PRs (operator)
+    - Execution of existing tests across residuals
+    - Optional README.md and basic CI for btc-adl-trader under Claim ≤1
+    - Integration interfaces (kernel, graphs, Command Center)
+    - Remaining unaudited residuals
+  blockers:
+    - Catalog lock (operator boundary)
+    - Remote-only inspection; no local execution of tests in this agent
+    - Tag/release creation and PR merges operator-gated
+  new_gaps:
+    - none major; residual classification continues incrementally
+
+NEXT:
+  objective_id: GAP-RESIDUAL-NEXT-001
+  action: Select and perform bounded non-mutating classification confirmation on next residual from OPERATOR_QUEUE or portfolio (e.g. next RESEARCH satellite not recently reconfirmed, or optional bounded docs/CI slice under claim discipline).
+  reason: Continues highest-value incremental residual work aligning with Governance; advances capability graph without mutation.
+  prerequisites:
+    - This pass record committed
+    - GitHub access
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - GitHub get_repository_tree and get_file_contents on btc-adl-trader (CLAIM_STATUS.md, package.json)
+    - ADL-Governance OPERATOR_QUEUE.md
+    - Parent PASS-20261213T151000Z-legionos-residual-001
+    - This file
