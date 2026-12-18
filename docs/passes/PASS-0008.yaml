@@ -1,0 +1,82 @@
+PASS:
+  id: PASS-0008
+  parent_pass: PASS-0007
+
+STATE:
+  global_status: DDVW_PACKAGE_INSPECTED
+  repositories_scanned: 91 (search total_count)
+  repositories_changed: 1
+  capabilities_known: prior + DDVW package surface
+  capabilities_verified: prior; no tests run
+  gaps_remaining: many (open Dependabot alerts, live adapters, catalog sync)
+
+OBJECTIVE:
+  id: OBJ-0008
+  description: Inspect Digital_Double_virtual_workforce package.json for nanoid/rollup ranges and current open residuals
+  reason_selected: Exact NEXT from PASS-0007; smallest verification before any merge or close
+
+DISCOVERY:
+  findings:
+    - package.json (main): nanoid ^5.1.11 in dependencies and overrides; postcss override pins nanoid 3.3.18; no direct rollup (rollup is transitive via vite or digital_double subdir)
+    - Open PRs: #7 (draft, NEX-INT-006 evidence journal, 2026-09-07); #6 (Dependabot rollup 4.24.0->4.63.1 in /digital_double)
+    - Open Dependabot alerts (high/medium): cross-spawn (GHSA-w3gc-668g-rf8f / CVE-2026-137197, high, Windows command injection); glob (GHSA-c6wh-w8c3-cv3g, medium); minimatch (GHSA-c859-jr93-m5j4, medium) and more
+    - Portfolio state (ADL-Governance) lists DDVW as ACTIVE with prior critical residual closed, but new alerts exist
+    - aegis-repo-graph remains locked snapshot RESEARCH claim ≤1
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-0008.yaml
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Documented current package ranges and open Dependabot alerts for DDVW
+
+VERIFICATION:
+  tests_run:
+    - none (inspection only via GitHub API)
+  code_review: NOT_RUN
+  security: NOT_RUN (alerts open, not patched)
+  integration: NOT_RUN
+  invariants: PASS (no claim elevation, history preserved)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - nanoid on main is already ≥5.1.11 (covers prior security PR #4 range)
+    - Open high-severity cross-spawn alerts remain
+    - Rollup bump PR #6 still open
+  failures:
+    - none
+  decisions:
+    - Do not auto-merge Dependabot without lockfile + CI verification
+    - Prefer operator review for high-severity Windows-specific alerts
+
+REMAINING:
+  incomplete:
+    - Resolution of open Dependabot alerts (cross-spawn, glob, minimatch)
+    - Merge decision on rollup PR #6 after CI
+    - Wiring of UI to Python core if still claimed
+  blockers:
+    - none for continued bounded work
+  new_gaps:
+    - GAP-DDVW-ALERT-001: Open high-severity cross-spawn alerts
+    - GAP-DDVW-PR-001: Open rollup Dependabot PR
+
+NEXT:
+  objective_id: OBJ-0009
+  action: Sample open Dependabot alert details for cross-spawn or inspect digital_double/package-lock.json ranges; alternatively update aegis-repo-graph observation for current census
+  reason: Highest residual is open security alerts; smallest next slice is detailed alert inspection or graph observation update
+  prerequisites:
+    - This pass record committed
+    - Stable GitHub access
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - github get_file_contents package.json
+    - list_pull_requests
+    - list_dependabot_alerts
+    - Prior PASS-0007
+    - ADL-Governance PORTFOLIO_STATE.md
