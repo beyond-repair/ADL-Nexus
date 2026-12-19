@@ -1,0 +1,85 @@
+PASS:
+  id: PASS-0009
+  parent_pass: PASS-0008
+
+STATE:
+  global_status: DDVW_ALERTS_SAMPLED
+  repositories_scanned: 91 (prior census)
+  repositories_changed: 1
+  capabilities_known: prior + detailed alert sampling
+  capabilities_verified: prior; no tests run
+  gaps_remaining: many (open high-severity alerts, unmerged PRs, live adapters)
+
+OBJECTIVE:
+  id: OBJ-0009
+  description: Sample open Dependabot alert details for cross-spawn (and related) in Digital_Double_virtual_workforce
+  reason_selected: Exact NEXT from PASS-0008; highest residual is open security alerts; smallest verification slice
+
+DISCOVERY:
+  findings:
+    - package.json (main): nanoid ^5.1.11 confirmed with overrides; postcss pins older nanoid
+    - Open high-severity alerts: #193 (cross-spawn in package-lock.json, GHSA-w3gc-668g-rf8f / CVE-2026-137197, high, Windows command injection when command not plain name/path; fixed in 7.1.1 / 6.0.8)
+    - #191 (same advisory in digital_double/package-lock.json)
+    - Medium: #190 (glob GHSA-c6wh-w8c3-cv3g, ignore pattern bypass with braces in root; fixed 14.0.6)
+    - #189 (minimatch GHSA-c859-jr93-m5j4, escape() contract breaks)
+    - Open PRs: #7 (draft, NEX-INT-006 evidence journal); #6 (Dependabot rollup 4.24.0->4.63.1 in /digital_double)
+    - Alerts published ~2026-12-04, created in repo ~2026-12-11/12; no auto-PRs observed for these yet
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-0009.yaml
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Documented detailed open Dependabot alert sampling for cross-spawn, glob, minimatch
+
+VERIFICATION:
+  tests_run:
+    - none (inspection only via GitHub API)
+  code_review: NOT_RUN
+  security: NOT_RUN (alerts open, not patched)
+  integration: NOT_RUN
+  invariants: PASS (no claim elevation, history preserved, research lifecycle intact)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - High-severity cross-spawn alerts remain open in both lockfiles; patches available (7.1.1+)
+    - Medium alerts for glob and minimatch also open
+    - No observed auto-remediation PRs for the newest alerts
+    - Rollup PR #6 still open
+  failures:
+    - none
+  decisions:
+    - Do not auto-merge or dismiss without lockfile verification and CI
+    - Prefer operator-driven patch via overrides or Dependabot update for high-severity Windows-specific issues
+    - Next bounded action should be to force overrides or sample package-lock ranges for cross-spawn
+
+REMAINING:
+  incomplete:
+    - Resolution of open Dependabot alerts (especially high cross-spawn)
+    - Merge decision on rollup PR #6 after CI
+    - Wiring of UI to Python core if still claimed
+  blockers:
+    - none for continued bounded work
+  new_gaps:
+    - GAP-DDVW-ALERT-002: Confirmed open high-severity cross-spawn (CVE-2026-137197) requiring patch to >=7.1.1 or override
+
+NEXT:
+  objective_id: OBJ-0010
+  action: Inspect package-lock.json (or digital_double/package-lock.json) for current cross-spawn version ranges; alternatively add overrides for cross-spawn >=7.1.1 in package.json and document
+  reason: Highest residual is open high-severity security alerts; smallest next slice is exact version confirmation or bounded override proposal
+  prerequisites:
+    - This pass record committed
+    - Stable GitHub access
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - github get_file_contents package.json
+    - list_dependabot_alerts (sampled #189-#193)
+    - list_pull_requests
+    - Prior PASS-0008
+    - ADL-Nexus CLAIM_STATUS.md
