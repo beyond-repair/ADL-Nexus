@@ -1,0 +1,82 @@
+PASS:
+  id: PASS-20261220T200848Z-basilisk-recon-012
+  parent_pass: PASS-20261218T211000Z-basilisk-ci-yaml-001
+
+STATE:
+  global_status: RECONSTRUCTED
+  repositories_scanned: 91 (live search total_count=91)
+  repositories_changed: 1 (ADL-Nexus: this pass record)
+  capabilities_known: prior + current OPERATOR_QUEUE (Sweep-2026-12-20-046) and CI residual status
+  capabilities_verified: prior + docs presence; no new test execution
+  gaps_remaining: many (full graphs, remaining residuals, operator-gated items, test execution, GAP-CI-YAML-001 residual parse failures ~42, Dependabot residuals)
+
+OBJECTIVE:
+  id: GAP-RECON-012
+  description: Reconstruct current ecosystem state from live GitHub inspection of ADL-Nexus passes, ADL-Governance OPERATOR_QUEUE (updated 2026-12-20), and portfolio inventory; persist bounded recon pass for continuity.
+  reason_selected: Fresh agent start requires reconstruction of persistent state before selecting next small slice; aligns with core loop DISCOVER-AUDIT-MODEL after prior CI-YAML slice.
+
+DISCOVERY:
+  findings:
+    - Authenticated as beyond-repair; 91 public repos confirmed.
+    - Latest prior Nexus pass: PASS-20261218T211000Z-basilisk-ci-yaml-001 (CI checker tolerance for supplemental filenames; overall PASS on that slice).
+    - ADL-Governance OPERATOR_QUEUE last updated 2026-12-20T20:00 UTC (Sweep-2026-12-20-046: Auto_Legion SUPERSEDED reconfirmed). GAP-CI-YAML-001 active with ~42 residual parse failures (tabs, complex structures); next recommended PASS-2026-11-06-682.yaml (tab character).
+    - Pillars ACTIVE with residual Dependabot notes (high on Digital_Double_virtual_workforce; critical Vite on ADL_Nexas2.0). Claim caps intact. No destructive pending.
+    - check_passes.py includes supplemental tolerance as of prior pass.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261220T200848Z-basilisk-recon-012.yaml (new)
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Persisted recon of current portfolio state and queue for fresh-agent continuity. No product mutation or claim elevation.
+
+VERIFICATION:
+  tests_run:
+    - github___get_me, search_repositories (total 91), get_file_contents on OPERATOR_QUEUE, check_passes.py, prior passes
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (history preserved, no claim elevation, RESEARCH classifications intact, no destructive change)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - Persistent memory is Git history + Nexus docs/passes YAMLs + Governance docs (OPERATOR_QUEUE, SWEEP_HISTORY).
+    - Current high-value next slices remain residual classification or GAP-CI-YAML-001 incremental parse repairs (e.g. tab in PASS-2026-11-06-682.yaml) under claim discipline.
+    - Portfolio inventory stable at 91; recent sweeps on residuals completed.
+  failures:
+    - none
+  decisions:
+    - Persist this recon pass before further slices.
+    - Prefer non-mutating residual work or bounded CI-YAML parse repairs next.
+
+REMAINING:
+  incomplete:
+    - Full capability/dependency/authority graphs
+    - Remaining residual classifications
+    - GAP-CI-YAML-001 repairs (unquoted scalars, tabs, complex structures in Governance passes)
+    - Operator-gated items (tags, PRs, catalog registration)
+    - Test execution across residuals
+  blockers:
+    - Remote inspection only for some validations
+    - Operator boundaries for destructive or high-risk
+  new_gaps:
+    - none major
+
+NEXT:
+  objective_id: GAP-CI-YAML-001-SLICE-TAB-OR-RESIDUAL
+  action: Select and perform bounded next slice: inspect PASS-2026-11-06-682.yaml for tab character, propose minimal fix (replace tab with spaces) if parse fails, or next residual classification confirmation (non-mutating).
+  reason: Highest-value incremental progress aligning with OPERATOR_QUEUE without mutation or claim elevation.
+  prerequisites:
+    - This pass record committed
+    - GitHub access
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - Live GitHub tools: get_me, search_repositories (total_count=91), get_file_contents on ADL-Governance OPERATOR_QUEUE and check_passes.py, ADL-Nexus prior passes
+    - Parent PASS-20261218T211000Z-basilisk-ci-yaml-001
+    - This file
