@@ -1,0 +1,84 @@
+PASS:
+  id: PASS-20261220T231000Z-basilisk-discovery-002
+  parent_pass: PASS-20261110T210800Z-basilisk-discovery-001
+
+STATE:
+  global_status: RECONSTRUCTED_FROM_GITHUB_DEC2026
+  repositories_scanned: 86
+  repositories_changed: 1 (this pass record)
+  capabilities_known: governance layers, residual classification process, FLS/AEGIS vertical slice
+  capabilities_verified: remote inspection of READMEs and pass records; CI presence noted on key repos
+  gaps_remaining: full residual inventory, detailed graphs, operator-gated actions
+
+OBJECTIVE:
+  id: GAP-DISCOVERY-RECONSTRUCT-002
+  description: Reconstruct current ecosystem state as of 2026-12-20 from GitHub (user:beyond-repair). Confirm persistent memory via pass YAMLs and key repo statuses after time gap from prior pass.
+  reason_selected: Fresh agent start under recursive directive; accurate reconstruction is highest-value before selecting next bounded residual slice.
+
+DISCOVERY:
+  findings:
+    - Authenticated as beyond-repair; 86 public repos.
+    - Central: ADL-Governance (ACTIVE constitution), ADL-Nexus (RESEARCH, layered platform + pass records), aegis-repo-graph (locked Artifact Graph), forge-aegis (ACTIVE v0.1 offline pipeline).
+    - Latest prior Nexus pass: PASS-20261110T210800Z-basilisk-discovery-001.
+    - No repositories updated after 2026-11-10 in filtered search.
+    - Persistent state remains pass YAMLs + SWEEP_HISTORY + OPERATOR_QUEUE. Claims strictly capped.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261220T231000Z-basilisk-discovery-002.yaml (new)
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Confirmed reconstruction capability for fresh agents; closed Dec 2026 continuity gap.
+
+VERIFICATION:
+  tests_run:
+    - github___get_me, search_repositories, get_file_contents on key paths (READMEs, passes)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no claim elevation, no destructive change, history preserved, classifications respected)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - Ecosystem under continuous residual sweep; pass records enable continuity across agents.
+    - forge-aegis provides runnable offline measurement slice (not full host).
+    - Time gap since Nov 10; no remote updates observed in filtered search.
+  failures:
+    - Large directory listings truncated; used targeted samples.
+  decisions:
+    - Persist this reconstruction pass in ADL-Nexus.
+    - Do not create new repos or elevate claims.
+    - Prefer reuse of existing governance and residual process.
+
+REMAINING:
+  incomplete:
+    - Detailed capability/dependency/authority graphs
+    - Execution of local tests on residuals
+    - Operator-gated tags/releases/archives/PR merges
+    - Full inventory of all 86 with current classification
+  blockers:
+    - Tool response truncation on large lists
+    - Remote inspection only (no local clone/test run in this environment)
+  new_gaps:
+    - Efficient enumeration of remaining unaudited residuals post-Nov 2026
+
+NEXT:
+  objective_id: GAP-RESIDUAL-NEXT-001
+  action: Select one remaining RESEARCH satellite from portfolio (via census or targeted residual), perform bounded non-mutating audit (README, CLAIM_STATUS if present, CI workflows, tests presence), record new pass in ADL-Nexus/docs/passes/.
+  reason: Continues the established residual classification loop; advances global model with verified facts.
+  prerequisites:
+    - This pass committed
+    - GitHub access retained
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - github___get_me (beyond-repair)
+    - search_repositories user:beyond-repair
+    - get_file_contents on ADL-Nexus README + prior passes
+    - get_file_contents on forge-aegis README
+    - This file
