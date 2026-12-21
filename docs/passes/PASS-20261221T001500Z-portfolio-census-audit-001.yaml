@@ -1,0 +1,81 @@
+PASS:
+  id: PASS-20261221T001500Z-portfolio-census-audit-001
+  parent_pass: PASS-20261220T231000Z-basilisk-discovery-002
+
+STATE:
+  global_status: RESIDUAL_AUDIT_ADVANCED
+  repositories_scanned: 87 (prior 86 + this targeted)
+  repositories_changed: 1 (this pass record only)
+  capabilities_known: governance layers, residual classification process, FLS/AEGIS vertical slice, locked census structure
+  capabilities_verified: remote inspection of README/CLAIM_STATUS/tree/CI/tests for ADL-Portfolio-Census
+  gaps_remaining: full residual inventory, detailed graphs, operator-gated actions, live census completeness
+
+OBJECTIVE:
+  id: GAP-RESIDUAL-NEXT-001
+  description: Select one remaining RESEARCH satellite from portfolio and perform bounded non-mutating audit (README, CLAIM_STATUS if present, CI workflows, tests presence).
+  reason_selected: Exact next action from prior pass; advances residual classification loop with verified facts on locked inventory tool.
+
+DISCOVERY:
+  findings:
+    - ADL-Portfolio-Census is RESEARCH / Claim ≤1 locked 2026-09-04 snapshot (42 rows).
+    - Deterministic SCAN/FORK/ANCHOR engine + structural validator implemented and tested; CI present.
+    - Explicitly not a live crawler; live portfolio larger (~90). No claim elevation.
+    - CLAIM_STATUS.md present and consistent; prior sweep note 2026-12-05.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261221T001500Z-portfolio-census-audit-001.yaml (new)
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Residual classification of ADL-Portfolio-Census confirmed as RESEARCH locked-snapshot structural tool.
+
+VERIFICATION:
+  tests_run:
+    - github___get_file_contents on README.md, CLAIM_STATUS.md
+    - github___get_repository_tree (non-recursive root + workflows/tests dirs)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no claim elevation, no destructive change, history preserved, classifications respected)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - Locked census remains verified structural anchor at ≤1; live completeness remains unsupported.
+    - Residual classification process continues via pass records.
+  failures:
+    - None this slice.
+  decisions:
+    - Persist this audit pass in ADL-Nexus.
+    - Do not create new repos, elevate claims, or mutate the locked inventory.
+
+REMAINING:
+  incomplete:
+    - Detailed capability/dependency/authority graphs
+    - Execution of local tests on residuals
+    - Operator-gated tags/releases/archives/PR merges
+    - Full inventory of all ~90 with current classification
+  blockers:
+    - Tool response truncation on large lists
+    - Remote inspection only (no local clone/test run)
+  new_gaps:
+    - None beyond known residuals
+
+NEXT:
+  objective_id: GAP-RESIDUAL-NEXT-002
+  action: Select one remaining RESEARCH satellite from portfolio (via census or targeted residual, preferably unaudited or post-Nov residual), perform bounded non-mutating audit (README, CLAIM_STATUS if present, CI workflows, tests presence), record new pass in ADL-Nexus/docs/passes/.
+  reason: Continues the established residual classification loop; advances global model with verified facts.
+  prerequisites:
+    - This pass committed
+    - GitHub access retained
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - github___get_file_contents ADL-Portfolio-Census README.md + CLAIM_STATUS.md
+    - github___get_repository_tree on ADL-Portfolio-Census
+    - Prior pass record
+    - This file
