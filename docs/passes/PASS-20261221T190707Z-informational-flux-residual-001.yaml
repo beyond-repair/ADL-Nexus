@@ -1,0 +1,86 @@
+PASS:
+  id: PASS-20261221T190707Z-informational-flux-residual-001
+  parent_pass: PASS-20261221T171500Z-btc-adl-trader-audit-001
+
+STATE:
+  global_status: RESIDUAL_AUDIT_ADVANCED
+  repositories_scanned: 89 (prior + targeted informational-flux-identity)
+  repositories_changed: 1 (this pass record only)
+  capabilities_known: governance layers, residual classification process, mathematical flux identity verification patterns, locked claim caps
+  capabilities_verified: remote inspection of README/CLAIM_STATUS/tree/pyproject.toml/CI for informational-flux-identity
+  gaps_remaining: full residual inventory, detailed graphs, operator-gated actions, local test execution, live completeness
+
+OBJECTIVE:
+  id: GAP-RESIDUAL-NEXT-004
+  description: Select one remaining RESEARCH satellite (informational-flux-identity) and perform bounded non-mutating audit (README, CLAIM_STATUS, CI workflows, tests presence).
+  reason_selected: Exact next action from prior pass; suggested post-Nov residual with mathematical content; advances residual classification loop with verified facts on flux identity repo.
+
+DISCOVERY:
+  findings:
+    - informational-flux-identity is RESEARCH / Claim ceiling 1 (finite-rectangle algebraic identity plus explicit integer witness).
+    - Description: Closed-surface flux identity: signed flux equals summed divergence. Not thrust.
+    - CLAIM_STATUS.md at root details extensive verified theorems (A, AQ, etc.) on finite gasket, fractional norms, with many NOT CLAIMED items (laboratory thrust, continuum limit, gasket force).
+    - Structure: scripts/, tests/ (test_flux_identity.py, test_cli.py), .github/workflows/ci.yml, pyproject.toml, GASKET.md, witness.json.
+    - CI: GitHub Actions on push/PR to main; installs numpy, runs python -m unittest tests/test_flux_identity.py (Python 3.12).
+    - Dependencies: numpy, optional scipy/pytest/sympy etc. Package maps informational_flux to scripts/.
+    - Explicit non-claims preserved; research mathematical identity only.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261221T190707Z-informational-flux-residual-001.yaml (new)
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Residual classification of informational-flux-identity confirmed as RESEARCH mathematical flux identity repository (Claim ≤1, CI present running unit tests, extensive theorem ledger, no production claims).
+
+VERIFICATION:
+  tests_run:
+    - github___get_file_contents on README.md (truncated large), CLAIM_STATUS.md (truncated large), pyproject.toml, .github/workflows/ci.yml
+    - github___get_repository_tree (root)
+    - github___get_file_contents on tests/ (directory listing)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no claim elevation, no destructive change, history preserved, classifications respected, no catalog mutation)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - Flux identity repo maintains strict claim cap; CI runs core unit tests; large theorem ledger in CLAIM_STATUS.md documents verified identities and settled limits.
+    - Residual classification process continues via pass records in docs/passes/.
+  failures:
+    - None this slice.
+  decisions:
+    - Persist this audit pass in ADL-Nexus for continuity.
+    - Do not create new repos, elevate claims, or mutate locked inventories.
+
+REMAINING:
+  incomplete:
+    - Detailed capability/dependency/authority graphs
+    - Execution of local tests (pytest or unittest) on residuals
+    - Operator-gated tags/releases/archives/PR merges
+    - Full inventory of all ~90 with current classification
+  blockers:
+    - Remote inspection only (no local clone/test run)
+    - Operator boundaries on merges and catalog expansion
+    - Large files (README, CLAIM_STATUS) truncated in remote reads
+  new_gaps:
+    - GAP-LARGE-DOCS-001: informational-flux-identity has very large README.md and CLAIM_STATUS.md requiring local review for full theorem verification details
+
+NEXT:
+  objective_id: GAP-RESIDUAL-NEXT-005
+  action: Select one remaining RESEARCH satellite from portfolio (via census or targeted residual, preferably unaudited or post-Nov residual such as ware-constant-phenomenology or another satellite), perform bounded non-mutating audit (README, CLAIM_STATUS if present, CI workflows, tests presence), record new pass in ADL-Nexus/docs/passes/.
+  reason: Continues the established residual classification loop; advances global model with verified facts without mutation.
+  prerequisites:
+    - This pass committed
+    - GitHub access retained
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - github___get_file_contents informational-flux-identity README.md + CLAIM_STATUS.md + pyproject.toml + ci.yml
+    - github___get_repository_tree on informational-flux-identity
+    - Prior pass record PASS-20261221T171500Z-btc-adl-trader-audit-001
+    - This file
