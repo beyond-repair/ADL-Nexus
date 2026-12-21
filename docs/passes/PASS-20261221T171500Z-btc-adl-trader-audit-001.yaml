@@ -1,0 +1,88 @@
+PASS:
+  id: PASS-20261221T171500Z-btc-adl-trader-audit-001
+  parent_pass: PASS-20261221T161900Z-math-proofs-audit-001
+
+STATE:
+  global_status: RESIDUAL_AUDIT_ADVANCED
+  repositories_scanned: 88 (prior + targeted btc-adl-trader)
+  repositories_changed: 1 (this pass record only)
+  capabilities_known: governance layers, residual classification process, trading UI sketch patterns (Vite + TanStack Start), locked claim caps
+  capabilities_verified: remote inspection of README/CLAIM_STATUS/tree/package.json/tests scripts for btc-adl-trader
+  gaps_remaining: full residual inventory, detailed graphs, operator-gated actions, local test execution, live completeness
+
+OBJECTIVE:
+  id: GAP-RESIDUAL-NEXT-003
+  description: Select one remaining RESEARCH satellite (btc-adl-trader) and perform bounded non-mutating audit (README, CLAIM_STATUS, CI workflows, tests presence).
+  reason_selected: Exact next action from prior pass; post-Nov residual with recent activity (Dec 16 push); advances residual classification loop with verified facts on trading UI sketch repo.
+
+DISCOVERY:
+  findings:
+    - btc-adl-trader is RESEARCH / Claim ≤ 1. Last verified 2026-12-12 in CLAIM_STATUS.
+    - Experimental TypeScript/React (Vite + TanStack Start) workspace exploring trading UI concepts, RSI indicators, portfolio simulation, venues, and related modules.
+    - Includes unit tests via package.json "test" script (node --test on multiple trading modules: core, webhooks, venues, build, coinbase, registry, rsi-m5, portfolio, ledger).
+    - Structure: src/, scripts/, server/, data/, migrations/, public/, artifacts/, etc. No .github/workflows directory observed.
+    - Branches: master (default), two dependabot branches.
+    - Explicit non-claims: no live trading, no fund movement, no production execution. README added under prior sweep to close docs gap while preserving claim caps.
+    - App Builder / Vite workspace; overrides present (nf3). No production deployment claims.
+
+CHANGES:
+  repositories:
+    - beyond-repair/ADL-Nexus
+  files:
+    - docs/passes/PASS-20261221T171500Z-btc-adl-trader-audit-001.yaml (new)
+  commits:
+    - this commit
+  capabilities_added_or_changed:
+    - Residual classification of btc-adl-trader confirmed as RESEARCH trading UI / simulation sketch repository (Claim ≤ 1, tests in scripts, no CI workflow, no production claims).
+
+VERIFICATION:
+  tests_run:
+    - github___get_file_contents on README.md, CLAIM_STATUS.md, package.json
+    - github___get_repository_tree (root)
+    - github___list_branches
+    - github___get_file_contents on .github/workflows (absent)
+  code_review: NOT_RUN
+  security: NOT_RUN
+  integration: NOT_RUN
+  invariants: PASS (no claim elevation, no destructive change, history preserved, classifications respected, no catalog mutation)
+  overall: PASS
+
+KNOWLEDGE:
+  confirmed:
+    - Trading sketch repo maintains strict claim cap; tests exist as node --test scripts but no GitHub Actions CI observed.
+    - Residual classification process continues via pass records in docs/passes/.
+    - Dependabot branches present but not audited this slice.
+  failures:
+    - None this slice.
+  decisions:
+    - Persist this audit pass in ADL-Nexus for continuity.
+    - Do not create new repos, elevate claims, or mutate locked inventories.
+
+REMAINING:
+  incomplete:
+    - Detailed capability/dependency/authority graphs
+    - Execution of local tests (npm test) on residuals
+    - Operator-gated tags/releases/archives/PR merges
+    - Full inventory of all ~90 with current classification
+  blockers:
+    - Remote inspection only (no local clone/test run)
+    - Operator boundaries on merges and catalog expansion
+  new_gaps:
+    - GAP-CI-ABSENT-001: btc-adl-trader has test scripts but no observed GitHub Actions workflow
+
+NEXT:
+  objective_id: GAP-RESIDUAL-NEXT-004
+  action: Select one remaining RESEARCH satellite from portfolio (via census or targeted residual, preferably unaudited or post-Nov residual such as informational-flux-identity or another satellite), perform bounded non-mutating audit (README, CLAIM_STATUS if present, CI workflows, tests presence), record new pass in ADL-Nexus/docs/passes/.
+  reason: Continues the established residual classification loop; advances global model with verified facts without mutation.
+  prerequisites:
+    - This pass committed
+    - GitHub access retained
+
+PROVENANCE:
+  state_commit: this commit
+  evidence:
+    - github___get_file_contents btc-adl-trader README.md + CLAIM_STATUS.md + package.json
+    - github___get_repository_tree on btc-adl-trader
+    - github___list_branches
+    - Prior pass record PASS-20261221T161900Z-math-proofs-audit-001
+    - This file
